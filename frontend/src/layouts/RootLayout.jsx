@@ -16,7 +16,7 @@ export default function RootLayout() {
       <style>{`
         .root { min-height: 100vh; display: flex; flex-direction: column; background: #F5F5F5; }
         .content { flex: 1; width: 100%; }
-        .container { max-width: 1120px; margin: 0 auto; padding: 24px 16px; }
+        .container { width: 100%; max-width: none; margin: 0; padding: 24px 32px; box-sizing: border-box; }
       `}</style>
     </div>
   );

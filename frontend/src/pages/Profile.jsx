@@ -24,7 +24,7 @@ export default function Profile() {
           college: data?.college || "",
           department: data?.department || "",
           year: data?.year || "",
-          dob: data?.dob || "",
+          dob: data?.dob ? String(data.dob).slice(0, 10) : "",
           additional_details: data?.additional_details || ""
         });
       } catch (err) {
@@ -64,7 +64,7 @@ export default function Profile() {
           <input name="college" placeholder="College" className="input" value={form.college} onChange={onChange} />
           <input name="department" placeholder="Department" className="input" value={form.department} onChange={onChange} />
           <input name="year" placeholder="Year" className="input" value={form.year} onChange={onChange} />
-          <input name="dob" placeholder="Date of Birth" className="input" value={form.dob} onChange={onChange} />
+          <input name="dob" type="date" placeholder="Date of Birth" className="input" value={form.dob} onChange={onChange} />
           <input name="additional_details" placeholder="Additional Details" className="input" value={form.additional_details} onChange={onChange} />
         </div>
         <div className="actions">

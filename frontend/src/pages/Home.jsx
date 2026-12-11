@@ -81,16 +81,18 @@ export default function Home() {
 
       <section id="contact" className="extras">
         <div className="section-title">Contact</div>
-        <p className="center">Questions? Reach us at <a href="mailto:support@sutra.app" className="link">support@sutra.app</a></p>
+        <p className="center">Questions? Reach us at <a href="mailto:schandini062@gmail.com" className="link">support@sutra.app</a></p>
       </section>
 
       <style>{`
         .home-container {
           font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
           color: #333;
-          max-width: 1200px;
-          margin: 0 auto;
-          padding: 20px;
+          width: 100%;
+          max-width: none;
+          margin: 0;
+          padding: 20px 32px;
+          box-sizing: border-box;
         }
 
         /* Hero Section */

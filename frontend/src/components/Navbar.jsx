@@ -32,17 +32,33 @@ export default function Navbar() {
         </NavLink>
 
         <nav className="nav-links">
-          <NavLink to="/" className={({ isActive }) => isActive ? "active" : ""}>Home</NavLink>
-          <a href="/#features">Features</a>
-          <a href="/#testimonials">Testimonials</a>
-          <a href="/#demo">Demo</a>
-          <a href="/#contact">Contact</a>
-          {token && <NavLink to={links[0]?.to || "/"} className={({ isActive }) => isActive ? "active" : ""}>Dashboard</NavLink>}
-          {token && <NavLink to="/profile" className={({ isActive }) => isActive ? "active" : ""}>Profile</NavLink>}
-          {links.slice(1).map(l => (
-            <NavLink key={l.to} to={l.to} className={({ isActive }) => isActive ? "active" : ""}>{l.label}</NavLink>
-          ))}
-        </nav>
+  {!token && (
+    <>
+      <NavLink to="/" className={({ isActive }) => isActive ? "active" : ""}>
+        Home
+      </NavLink>
+      <a href="/#features">Features</a>
+      <a href="/#testimonials">Testimonials</a>
+      <a href="/#demo">Demo</a>
+      <a href="/#contact">Contact</a>
+    </>
+  )}
+
+  {token && (
+    <>
+      {links.map((l) => (
+        <NavLink
+          key={`${l.to}-${l.label}`}
+          to={l.to}
+          className={({ isActive }) => isActive ? "active" : ""}
+        >
+          {l.label}
+        </NavLink>
+      ))}
+    </>
+  )}
+</nav>
+
 
         <div className="auth-buttons">
           {!token ? (
@@ -70,9 +86,11 @@ export default function Navbar() {
             width: 130px;
            }
         .navbar-container {
-          max-width: 1200px;
-          margin: 0 auto;
-          padding: 0 20px;
+          width: 100%;
+          max-width: none;
+          margin: 0;
+          padding: 0 32px;
+          box-sizing: border-box;
           height: 60px;
           display: flex;
           align-items: center;
